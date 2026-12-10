@@ -27,7 +27,7 @@ quiet() {
 # say <text>: hand the note to the agent and stop.
 say() {
   if [ "$host" = antigravity ]; then
-    esc=$(printf '%s' "$1" | tr -d '\000-\011\013-\037' | sed 's/\\/\\\\/g; s/"/\\"/g; :a;N;$!ba;s/\n/\\n/g')
+    esc=$(printf '%s' "$1" | tr -d '\000-\011\013-\037' | awk '{ gsub(/\\/, "\\\\"); gsub(/"/, "\\\""); printf "%s%s", (NR > 1 ? "\\n" : ""), $0 }')
     printf '{"injectSteps":[{"ephemeralMessage":"%s"}]}\n' "$esc"
   else
     printf '%s\n' "$1"
