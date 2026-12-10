@@ -1,10 +1,10 @@
 ---
 title: Log
-generated: { by: antigravity/unknown, at: 2026-12-10T10:10:00Z }
+generated: { by: antigravity/unknown, at: 2026-12-10T10:43:00Z }
 sources:
   - wiki/SCHEMA.md
   - CHANGELOG.md
-source_commit: 851a8e3
+source_commit: 255cede
 confidence: high
 ---
 # Log
@@ -32,4 +32,9 @@ confidence: high
 ## 2026-12-10 · Wiki sync for hooks, private-terms hardening, and MCP hints · agent
 - What: synced `architecture.md`, `work-tracker.md`, and `handoff.md` with `851a8e3` (`remind-wiki-sync.sh` Antigravity `wiki_root` output, `check-private-terms.sh` symlink/unreadable/non-ASCII/`--all` hardening, and `codebase-wiki` MCP hints in `wiki-ingest.md` and `wiki-lint.md`).
 - Evidence: `bash scripts/run-tests.sh` → exit 0 (`private-terms tests passed`, `remind-wiki-sync tests passed`, `hook wiring tests passed`) @851a8e3
+- IDs: none
+
+## 2026-12-10 · Release 0.16.1 · agent
+- What: released `0.16.1` (`v0.16.1`) with Antigravity `wiki_root` turn-1 output (using POSIX `awk` for macOS BSD compatibility), fail-closed/Unicode/untracked `check-private-terms.sh`, and MCP hints in `/wiki-ingest` and `/wiki-lint`; moved `test-private-terms.sh` exit check after cases (a)-(d).
+- Evidence: CI run 48526316856 → 4/4 matrix jobs success (ubuntu & macOS, Python 3.10 & 3.x) @255cede; `git ls-remote origin` → `main`, `dev`, `v0.16.1^{}` at `255cede`
 - IDs: none

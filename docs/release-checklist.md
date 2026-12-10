@@ -6,8 +6,8 @@ Branch `dev`.
 
 - [x] `bash scripts/run-tests.sh` exit 0 (validator, private-terms, remind-wiki-sync, hook wiring).
 - [x] `python3 canonical/codebase/scripts/validate-wiki.py --json wiki` exit 0, 0 findings.
-- [ ] CI green on ubuntu + macOS, Python 3.10 and 3.x.
-- [ ] Main fast-forward, tag `v0.16.1` and push.
+- [x] CI green on ubuntu + macOS, Python 3.10 and 3.x: https://github.com/StefanoHernandez/codebase-wiki-llm/actions/runs/48526316856
+- [x] Main fast-forward, tag `v0.16.1` and push (`255cede`).
 
 ## 0.16.0 budgets, whole-word private terms, legacy rules, plugin wiki
 

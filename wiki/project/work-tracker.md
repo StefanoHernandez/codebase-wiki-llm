@@ -2,12 +2,12 @@
 type: Project
 title: Work Tracker
 description: Status of open work and next steps for the plugin.
-generated: { by: antigravity/unknown, at: 2026-12-10T10:10:00Z }
+generated: { by: antigravity/unknown, at: 2026-12-10T10:43:00Z }
 sources:
   - wiki/log.md
   - wiki/agent/handoff.md
   - docs/release-checklist.md
-source_commit: 851a8e3
+source_commit: 255cede
 confidence: high
 ---
 # Work Tracker
@@ -19,9 +19,9 @@ pages cite IDs without repeating their status. Status icons: see SCHEMA.md
 ## Next steps
 <!-- wiki:next -->
 
-**In one line:** 0.16.0 is published (app 0.7.7 follows it); `dev` adds Antigravity `wiki_root` hook output, private-terms hardening, and MCP hints (`851a8e3`), with no open tasks.
+**In one line:** 0.16.1 is published (`v0.16.1`, CI run 48526316856 green); no open tasks.
 
-1. Pick from Proposals (real-host trial, Antigravity reinstall, `test-private-terms.sh` failure check)
+1. Pick from Proposals (real-host trial, Antigravity reinstall)
 
 ## Open
 <!-- wiki:open -->

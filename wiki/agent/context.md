@@ -2,14 +2,14 @@
 type: AgentNote
 title: Agent Context
 description: What a new agent must know before changing the plugin.
-generated: { by: claude-code/claude-opus-5-5, at: 2026-11-18T12:07:28Z }
+generated: { by: antigravity/unknown, at: 2026-12-10T10:43:00Z }
 sources:
   - canonical/codebase
   - scripts/run-tests.sh
   - docs/development.md
   - wiki/index.md
   - wiki/SCHEMA.md
-source_commit: 94f5dc0
+source_commit: 255cede
 confidence: high
 ---
 # Agent Context
@@ -44,7 +44,7 @@ marked `⚠️ TO RE-VERIFY`.
 
 | Fact | Value | Evidence | Verified |
 | --- | --- | --- | --- |
-| Plugin release | 0.16.0 | `canonical/codebase/VERSION` | 2026-11-18 @94f5dc0 |
+| Plugin release | 0.16.1 | `canonical/codebase/VERSION` | 2026-12-10 @255cede |
 | Wiki format | 0.12.0 | `FORMAT_VERSION` in `canonical/codebase/scripts/validate-wiki.py` | 2026-11-18 @94f5dc0 |
 | Python for the validator | 3.10+ | `validate-wiki.py` refuses older versions | 2026-11-18 @94f5dc0 |
 | Default budgets | page 30 KB, core read 100 KB, log 30 KB | `canonical/codebase/default-schema.md` `## Budgets` | 2026-11-18 @94f5dc0 |

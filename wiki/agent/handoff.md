@@ -2,13 +2,13 @@
 type: AgentNote
 title: Agent Handoff
 description: Where the 0.16.0 release stands and what to do next.
-generated: { by: antigravity/unknown, at: 2026-12-10T10:10:00Z }
+generated: { by: antigravity/unknown, at: 2026-12-10T10:43:00Z }
 sources:
   - wiki/SCHEMA.md
   - wiki/log.md
   - wiki/project/work-tracker.md
   - docs/release-checklist.md
-source_commit: 851a8e3
+source_commit: 255cede
 confidence: high
 ---
 # Agent Handoff
@@ -18,9 +18,9 @@ confidence: high
 
 - Tracker IDs: none
 - Goal: none open; see tracker Proposals
-- Last completed step: synced wiki after `851a8e3` (Antigravity `wiki_root` hook output, `check-private-terms.sh` hardening, and MCP hints in `wiki-ingest`/`wiki-lint`)
-- Current branch: `dev`
-- Last commit: `851a8e3` (`fix(hooks,privacy): emit wiki_root on Antigravity start, harden private-terms check, add MCP hints`)
+- Last completed step: release `0.16.1` published (`v0.16.1` CI run 48526316856 green across 4 matrix jobs)
+- Current branch: `main`
+- Last commit: `255cede` (`fix(hooks): use POSIX awk instead of GNU sed label for macOS compatibility`)
 - Worktree: clean
 
 ## Baton For Next Coding Agent
@@ -47,7 +47,7 @@ No open work.
 
 | Command | Directory | Result | Evidence / notes |
 | --- | --- | --- | --- |
-| `bash scripts/run-tests.sh` | repo root | pass @851a8e3 | exit 0 |
+| `bash scripts/run-tests.sh` | repo root | pass @255cede | CI run 48526316856 green (ubuntu & macOS, Python 3.10 & 3.x) |
 
 ## Do Not Redo
 <!-- wiki:do-not-redo -->
