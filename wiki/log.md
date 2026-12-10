@@ -1,10 +1,10 @@
 ---
 title: Log
-generated: { by: claude-code/claude-opus-5-5, at: 2026-11-18T12:23:35Z }
+generated: { by: antigravity/unknown, at: 2026-12-10T10:10:00Z }
 sources:
   - wiki/SCHEMA.md
   - CHANGELOG.md
-source_commit: eef6bfa
+source_commit: 851a8e3
 confidence: high
 ---
 # Log
@@ -28,3 +28,8 @@ confidence: high
 - What: the app takes whole-word private terms, the 0.16.0 validator and the 30/100/30 KB budget fallbacks; its field-test references are gone. App 0.7.7 published as latest, as Stefano asked. T2 closed 🟢.
 - Evidence: app CI run 44315200732 → test and three builds success; `latest.json` lists darwin-aarch64, windows-x86_64, linux-x86_64; app `main` pushed at `710a24c`
 - IDs: T2
+
+## 2026-12-10 · Wiki sync for hooks, private-terms hardening, and MCP hints · agent
+- What: synced `architecture.md`, `work-tracker.md`, and `handoff.md` with `851a8e3` (`remind-wiki-sync.sh` Antigravity `wiki_root` output, `check-private-terms.sh` symlink/unreadable/non-ASCII/`--all` hardening, and `codebase-wiki` MCP hints in `wiki-ingest.md` and `wiki-lint.md`).
+- Evidence: `bash scripts/run-tests.sh` → exit 0 (`private-terms tests passed`, `remind-wiki-sync tests passed`, `hook wiring tests passed`) @851a8e3
+- IDs: none

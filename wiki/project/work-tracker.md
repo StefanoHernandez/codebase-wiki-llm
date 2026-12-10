@@ -2,12 +2,12 @@
 type: Project
 title: Work Tracker
 description: Status of open work and next steps for the plugin.
-generated: { by: claude-code/claude-opus-5-5, at: 2026-11-18T12:23:35Z }
+generated: { by: antigravity/unknown, at: 2026-12-10T10:10:00Z }
 sources:
   - wiki/log.md
   - wiki/agent/handoff.md
   - docs/release-checklist.md
-source_commit: eef6bfa
+source_commit: 851a8e3
 confidence: high
 ---
 # Work Tracker
@@ -19,9 +19,9 @@ pages cite IDs without repeating their status. Status icons: see SCHEMA.md
 ## Next steps
 <!-- wiki:next -->
 
-**In one line:** 0.16.0 is published and the desktop app 0.7.7 follows it (2026-11-18); no open work.
+**In one line:** 0.16.0 is published (app 0.7.7 follows it); `dev` adds Antigravity `wiki_root` hook output, private-terms hardening, and MCP hints (`851a8e3`), with no open tasks.
 
-1. Pick from Proposals (real-host trial, Antigravity reinstall)
+1. Pick from Proposals (real-host trial, Antigravity reinstall, `test-private-terms.sh` failure check)
 
 ## Open
 <!-- wiki:open -->
@@ -38,6 +38,7 @@ Ideas and suggested work nobody approved yet: no ID, no status icon.
 | --- | --- | --- | --- |
 | Real-host trial of 0.16.0 on Codex, Claude Code and Antigravity | agent | 2026-11-18 | open item in every release checklist since 0.9.1 |
 | Reinstall the Antigravity plugin with `agy plugin install` after the push | agent | 2026-11-18 | Antigravity copies the plugin at install time |
+| Move the final failure check in `scripts/test-private-terms.sh` after cases (a)-(d) | agent | 2026-12-10 | line 108 checks `failures` before the four tests added in `851a8e3` |
 
 ## Done
 <!-- wiki:done -->

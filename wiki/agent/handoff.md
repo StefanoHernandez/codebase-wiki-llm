@@ -2,13 +2,13 @@
 type: AgentNote
 title: Agent Handoff
 description: Where the 0.16.0 release stands and what to do next.
-generated: { by: claude-code/claude-opus-5-5, at: 2026-11-18T12:23:35Z }
+generated: { by: antigravity/unknown, at: 2026-12-10T10:10:00Z }
 sources:
   - wiki/SCHEMA.md
   - wiki/log.md
   - wiki/project/work-tracker.md
   - docs/release-checklist.md
-source_commit: eef6bfa
+source_commit: 851a8e3
 confidence: high
 ---
 # Agent Handoff
@@ -18,9 +18,9 @@ confidence: high
 
 - Tracker IDs: none
 - Goal: none open; see tracker Proposals
-- Last completed step: app 0.7.7 published, aligned with plugin 0.16.0 (T2 closed)
+- Last completed step: synced wiki after `851a8e3` (Antigravity `wiki_root` hook output, `check-private-terms.sh` hardening, and MCP hints in `wiki-ingest`/`wiki-lint`)
 - Current branch: `dev`
-- Last commit: `docs(wiki): app 0.7.7 aligned, T2 closed`
+- Last commit: `851a8e3` (`fix(hooks,privacy): emit wiki_root on Antigravity start, harden private-terms check, add MCP hints`)
 - Worktree: clean
 
 ## Baton For Next Coding Agent
@@ -47,7 +47,7 @@ No open work.
 
 | Command | Directory | Result | Evidence / notes |
 | --- | --- | --- | --- |
-| `bash scripts/run-tests.sh` | repo root | pass @22e3c85 | exit 0 |
+| `bash scripts/run-tests.sh` | repo root | pass @851a8e3 | exit 0 |
 
 ## Do Not Redo
 <!-- wiki:do-not-redo -->

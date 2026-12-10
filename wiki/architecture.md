@@ -2,13 +2,13 @@
 type: Engineering
 title: Architecture
 description: Canonical sources, generated host packages, validator and hooks.
-generated: { by: claude-code/claude-opus-5-5, at: 2026-11-18T12:07:28Z }
+generated: { by: antigravity/unknown, at: 2026-12-10T10:10:00Z }
 sources:
   - canonical/codebase
   - scripts/generate-host-packages.py
   - scripts/generate-codebase-packages.py
   - docs/development.md
-source_commit: 94f5dc0
+source_commit: 851a8e3
 confidence: high
 ---
 # Architecture
@@ -19,6 +19,9 @@ Behaviour lives once, in `canonical/codebase/`: the maintainer knowledge
 (`maintainer.md`), the default `SCHEMA.md` (`default-schema.md`), the four
 workflows (`workflows/wiki-*.md`), the always-loaded rule
 (`rules/wiki-context.md`), templates (`references/`) and scripts (`scripts/`).
+When the `codebase-wiki` MCP server is connected, `wiki-ingest.md` uses
+`search_code` to locate topic sources and `wiki-lint.md` calls
+`check_symbol_drift` (and `search_code`) as an additional drift signal.
 `python3 scripts/generate-host-packages.py` writes one package per host; the
 files under `plugins/`, `skills/`, `.claude-plugin/` and `.agents/` are
 generated and never edited by hand ([development guide](../docs/development.md)).
@@ -56,10 +59,14 @@ exit code. `--json` prints one document for tools such as the desktop app
 
 - `resolve-wiki-root.sh` (SessionStart): finds the wiki root (`.wikidir` or `wiki/`).
 - `remind-wiki-sync.sh` (UserPromptSubmit; PreInvocation on Antigravity):
-  notes code changed since the session started; reads the host's JSON payload
-  with a small awk parser, no Python needed.
+  notes code changed since the session started; on Antigravity's first call it
+  also emits `resolve-wiki-root.sh` output (`wiki_root`, any `.wikidir` error,
+  and the stale-handoff line); reads the host's JSON payload with a small awk
+  parser, no Python needed.
 - `check-private-terms.sh` (pre-commit, optional): blocks commits holding a
-  term from `<wiki-root>/.private-terms`; `=term` matches a whole word.
+  term from `<wiki-root>/.private-terms`; `=term` matches a whole word; refuses
+  symlink or unreadable terms files (exit 2), uses `core.quotePath=false` for
+  non-ASCII paths, and `--all` includes untracked non-ignored files.
 
 ## Invariants
 
