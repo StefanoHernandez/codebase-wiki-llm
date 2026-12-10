@@ -267,7 +267,7 @@ echo x > "$r/main.c"
 run "prompt text cannot redirect cwd" "$(note main.c no)" "$(fake)" --host claude
 
 r="$(new_repo agy)"
-run "antigravity baseline prints an empty object" "{}" "$(agy "$r" 10)" --host antigravity
+run "antigravity baseline prints wiki_root" '{"injectSteps":[{"ephemeralMessage":"Codebase Wiki LLM: wiki_root: wiki"}]}' "$(agy "$r" 10)" --host antigravity
 echo x > "$r/main.c"
 run "antigravity stays quiet within a turn" "{}" "$(agy "$r" 10)" --host antigravity
 run "antigravity new turn injects an ephemeral message" "{\"injectSteps\":[{\"ephemeralMessage\":\"$(note main.c no)\"}]}" "$(agy "$r" 14)" --host antigravity
@@ -275,7 +275,7 @@ run "antigravity same state stays quiet" "{}" "$(agy "$r" 20)" --host antigravit
 run "antigravity without workspacePaths is quiet" "{}" '{"conversationId":"c"}' --host antigravity
 
 r="$(new_repo agy-quote)"
-run "antigravity quote baseline" "{}" "$(agy "$r" 1)" --host antigravity
+run "antigravity quote baseline" '{"injectSteps":[{"ephemeralMessage":"Codebase Wiki LLM: wiki_root: wiki"}]}' "$(agy "$r" 1)" --host antigravity
 echo x > "$r/a\"b.c"
 out="$(cd "$TMP_DIR" && agy "$r" 2 | sh "$HOOK" --host antigravity)"
 printf '%s' "$out" | python3 -c 'import json,sys; m=json.load(sys.stdin)["injectSteps"][0]["ephemeralMessage"]; assert "a\"b.c" in m, m' \
@@ -312,7 +312,7 @@ run "nested cwd is ignored" "$(note main.c no)" "$(nested)" --host claude
 
 r="$(new_repo agy-order)"
 order() { printf '{"initialNumSteps":%s,"workspacePaths":[ "%s" ],"conversationId":"c9"}' "$1" "$r"; }
-run "antigravity key order: baseline" "{}" "$(order 1)" --host antigravity
+run "antigravity key order: baseline" '{"injectSteps":[{"ephemeralMessage":"Codebase Wiki LLM: wiki_root: wiki"}]}' "$(order 1)" --host antigravity
 echo x > "$r/main.c"
 run "antigravity key order" "{\"injectSteps\":[{\"ephemeralMessage\":\"$(note main.c no)\"}]}" "$(order 2)" --host antigravity
 
@@ -320,8 +320,8 @@ run "antigravity key order" "{\"injectSteps\":[{\"ephemeralMessage\":\"$(note ma
 r="$(new_repo agy-handoff)"
 mkdir -p "$r/wiki/agent"; echo h > "$r/wiki/agent/handoff.md"; commit "$r" handoff
 for i in 1 2 3 4 5; do echo "$i" > "$r/f$i.c"; commit "$r" "c$i"; done
-run "antigravity first call reports an old handoff" \
-  '{"injectSteps":[{"ephemeralMessage":"Codebase Wiki LLM: handoff is 5 commits old (wiki/agent/handoff.md); read it and refresh it before relying on it."}]}' \
+run "antigravity first call reports wiki_root and old handoff" \
+  $'{"injectSteps":[{"ephemeralMessage":"Codebase Wiki LLM: wiki_root: wiki\\nCodebase Wiki LLM: handoff is 5 commits old (wiki/agent/handoff.md); read it and refresh it before relying on it."}]}' \
   "$(agy "$r" 1)" --host antigravity
 run "antigravity reports the old handoff once" "{}" "$(agy "$r" 2)" --host antigravity
 

@@ -10,9 +10,18 @@
 # stderr, never the term itself). Exit 2: usage.
 
 case "${1:-}" in
-  ""|--staged) cached=--cached ;;
-  --all) cached= ;;
-  *) echo "usage: check-private-terms.sh [--staged|--all]" >&2; exit 2 ;;
+  ""|--staged)
+    grep_mode=--cached
+    ls_args=--cached
+    ;;
+  --all)
+    grep_mode=--untracked
+    ls_args="--cached --others --exclude-standard"
+    ;;
+  *)
+    echo "usage: check-private-terms.sh [--staged|--all]" >&2
+    exit 2
+    ;;
 esac
 
 root=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
@@ -23,6 +32,14 @@ fi
 case "$wiki" in ''|.|..|*/*) exit 0 ;; esac
 
 terms="$root/$wiki/.private-terms"
+if [ -L "$terms" ]; then
+  echo "Codebase Wiki LLM: $wiki/.private-terms is a symbolic link; check refused." >&2
+  exit 2
+fi
+if [ -e "$terms" ] && [ ! -r "$terms" ]; then
+  echo "Codebase Wiki LLM: $wiki/.private-terms cannot be read; check refused." >&2
+  exit 2
+fi
 [ -f "$terms" ] || exit 0
 patterns=$(mktemp) || exit 2
 words=$(mktemp) || exit 2
@@ -38,8 +55,8 @@ sed -n 's/^=[[:space:]]*//p' "$tmp_hits" | grep -v '^$' > "$words"
 # search <file> <extra grep flag>: content hits of one pattern file, appended to $tmp_hits.
 search() {
   [ -s "$1" ] || return 0
-  # shellcheck disable=SC2086 # $cached and $2 are empty or one flag
-  git grep $cached -I -i -F $2 -n -f "$1" -- . ":(exclude)$wiki/.private-terms" >> "$tmp_hits" 2>/dev/null || {
+  # shellcheck disable=SC2086 # $grep_mode and $2 are empty or one flag
+  git grep $grep_mode -I -i -F $2 -n -f "$1" -- . ":(exclude)$wiki/.private-terms" >> "$tmp_hits" 2>/dev/null || {
     gg_status=$?
     [ "$gg_status" = 1 ] || { echo "Codebase Wiki LLM: private-terms check failed (git grep error)." >&2; exit 2; }
   }
@@ -50,7 +67,7 @@ search "$patterns" ""
 search "$words" -w
 hits=$(cut -d: -f1-2 < "$tmp_hits" | sort -u)
 # File names count too: the index holds the staged and tracked paths.
-names=$(git ls-files -- . ":(exclude)$wiki/.private-terms")
+names=$(git -c core.quotePath=false ls-files $ls_args -- . ":(exclude)$wiki/.private-terms")
 path_hits=$( { [ ! -s "$patterns" ] || printf '%s\n' "$names" | grep -i -F -f "$patterns"
                [ ! -s "$words" ] || printf '%s\n' "$names" | grep -i -w -F -f "$words"; } | sort -u)
 if [ -n "$hits" ] || [ -n "$path_hits" ]; then

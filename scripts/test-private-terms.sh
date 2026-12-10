@@ -107,3 +107,33 @@ expect "outside git passes" "$nogit" 0
 
 [ "$failures" -eq 0 ] || { echo "$failures private-terms test(s) failed" >&2; exit 1; }
 echo "private-terms tests passed"
+
+# (a) symlink .private-terms exits 2
+r="$(new_repo symlink-terms)"
+touch "$r/secret.txt"
+ln -s secret.txt "$r/wiki/.private-terms"
+expect "symlink private-terms exits 2" "$r" 2
+
+# (b) unreadable .private-terms (chmod 000, skip if root)
+if [ "$(id -u)" != 0 ]; then
+  r="$(new_repo unreadable-terms)"
+  printf 'Acme\n' > "$r/wiki/.private-terms"
+  chmod 000 "$r/wiki/.private-terms"
+  expect "unreadable private-terms exits 2" "$r" 2
+  chmod 644 "$r/wiki/.private-terms"
+fi
+
+# (c) accented filename containing a private term is caught
+r="$(new_repo accented-path)"
+printf 'Acme\n' > "$r/wiki/.private-terms"
+echo clean > "$r/café-acme.txt"
+git -C "$r" add "café-acme.txt"
+expect "accented filename with private term blocks" "$r" 1
+grep -q "café-acme.txt" "$TMP_DIR/err" || { echo "FAIL accented path hit: path missing" >&2; failures=$((failures + 1)); }
+
+# (d) untracked non-ignored file containing a private term is caught by --all and ignored by --staged
+r="$(new_repo untracked-term)"
+printf 'Acme\n' > "$r/wiki/.private-terms"
+echo "Acme secret" > "$r/untracked.txt"
+expect "untracked file ignored by --staged" "$r" 0
+expect "untracked file caught by --all" "$r" 1 --all

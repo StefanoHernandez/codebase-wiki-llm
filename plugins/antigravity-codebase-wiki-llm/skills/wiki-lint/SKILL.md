@@ -160,7 +160,10 @@ verification date for old claims.
 
 ### Drift
 
-Flag claims contradicted by code, tests, configs, CI, or current project docs.
+Flag claims contradicted by code, tests, configs, CI, or current project docs. If the
+`codebase-wiki` MCP server is connected, call `check_symbol_drift` (and
+`search_code` when needed) as an additional signal for symbols cited in wiki
+pages that moved or disappeared from their listed `sources:`.
 
 ### Orphans
 

@@ -154,7 +154,7 @@ passed.
 | --- | :---: | :---: | :---: | --- |
 | SessionStart | ✓ | ✓ (after `/hooks`) | — | Resolves the wiki folder, asks for one full core read at a new context, flags a handoff 5+ commits old. |
 | UserPromptSubmit | ✓ | ✓ (after `/hooks`) | — | At your next message, a note (never a block) when changed code is not covered by the wiki. |
-| PreInvocation | — | — | ✓ | The same note, on the first model call of each turn; on the first call of a conversation, the handoff-age line. Antigravity's always-on rule resolves the wiki folder and asks for the core read. |
+| PreInvocation | — | — | ✓ | The same note, on the first model call of each turn; on the first call of a conversation, emits `wiki_root`, any `.wikidir` error, and the handoff-age line. Antigravity's always-on rule resolves the wiki folder and asks for the core read. |
 | git pre-commit | optional | optional | optional | With sensitive data on, blocks commits containing a term from `.private-terms` (reports the file, never the term). |
 
 Hooks are verified in live sessions on all three hosts (Codex 0.169, after trusting them in

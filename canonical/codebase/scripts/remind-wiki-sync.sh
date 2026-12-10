@@ -27,7 +27,7 @@ quiet() {
 # say <text>: hand the note to the agent and stop.
 say() {
   if [ "$host" = antigravity ]; then
-    esc=$(printf '%s' "$1" | tr -d '\000-\037' | sed 's/\\/\\\\/g; s/"/\\"/g')
+    esc=$(printf '%s' "$1" | tr -d '\000-\011\013-\037' | sed 's/\\/\\\\/g; s/"/\\"/g; :a;N;$!ba;s/\n/\\n/g')
     printf '{"injectSteps":[{"ephemeralMessage":"%s"}]}\n' "$esc"
   else
     printf '%s\n' "$1"
@@ -176,8 +176,8 @@ if [ "$first" = yes ]; then
   save "covered-$key" "$code_states"
   # Antigravity has no SessionStart hook: its first call carries the stale-handoff line instead.
   if [ "$host" = antigravity ]; then
-    old=$(cd "$root" && sh "$script_dir/resolve-wiki-root.sh" | grep '^Codebase Wiki LLM: handoff is ')
-    [ -z "$old" ] || say "$old"
+    init_msg=$(cd "$root" && sh "$script_dir/resolve-wiki-root.sh")
+    [ -z "$init_msg" ] || say "$init_msg"
   fi
   quiet
 fi

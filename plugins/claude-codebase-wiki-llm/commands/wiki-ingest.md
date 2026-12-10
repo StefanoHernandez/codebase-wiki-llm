@@ -49,6 +49,8 @@ that does not exist, stop and tell the user without guessing another location.
 - If the argument is an existing file or directory, use it.
 - If it is a topic, search for relevant files, recent commits, tests, docs, and
   config. Ask only if ambiguous.
+- If the `codebase-wiki` MCP server is connected, use `search_code` to locate
+  relevant source files for a topic before broad grepping.
 - Announce the resolved target before editing.
 
 ## Step 3 - Read evidence
