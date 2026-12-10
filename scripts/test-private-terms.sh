@@ -105,9 +105,6 @@ expect "unknown argument" "$r" 2 --bogus
 nogit="$TMP_DIR/nogit"; mkdir -p "$nogit"
 expect "outside git passes" "$nogit" 0
 
-[ "$failures" -eq 0 ] || { echo "$failures private-terms test(s) failed" >&2; exit 1; }
-echo "private-terms tests passed"
-
 # (a) symlink .private-terms exits 2
 r="$(new_repo symlink-terms)"
 touch "$r/secret.txt"
@@ -137,3 +134,6 @@ printf 'Acme\n' > "$r/wiki/.private-terms"
 echo "Acme secret" > "$r/untracked.txt"
 expect "untracked file ignored by --staged" "$r" 0
 expect "untracked file caught by --all" "$r" 1 --all
+
+[ "$failures" -eq 0 ] || { echo "$failures private-terms test(s) failed" >&2; exit 1; }
+echo "private-terms tests passed"
