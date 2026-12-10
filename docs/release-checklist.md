@@ -1,5 +1,14 @@
 # Release checklist
 
+## 0.16.1 Antigravity start hook, fail-closed private terms, MCP workflow hints
+
+Branch `dev`.
+
+- [x] `bash scripts/run-tests.sh` exit 0 (validator, private-terms, remind-wiki-sync, hook wiring).
+- [x] `python3 canonical/codebase/scripts/validate-wiki.py --json wiki` exit 0, 0 findings.
+- [ ] CI green on ubuntu + macOS, Python 3.10 and 3.x.
+- [ ] Main fast-forward, tag `v0.16.1` and push.
+
 ## 0.16.0 budgets, whole-word private terms, legacy rules, plugin wiki
 
 Spec: `docs/superpowers/specs/2026-11-18-release-0.16.0-design.md`; plan:

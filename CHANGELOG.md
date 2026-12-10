@@ -3,6 +3,12 @@
 Changes to **Codebase Wiki LLM**. The wiki format has its own number (`format_version` in
 `SCHEMA.md`); `validate-wiki.py --version` prints both.
 
+## 0.16.1
+
+- Antigravity `PreInvocation` (`remind-wiki-sync.sh`): on the first call of a conversation, emits `wiki_root`, any `.wikidir` error, and any stale-handoff warning, with newline-safe JSON escaping.
+- `check-private-terms.sh`: fail-closed on symlink or unreadable `.private-terms` (`exit 2`), `git -c core.quotePath=false ls-files` for non-ASCII/accented file names, and `--all` now also scans untracked non-ignored files (`--untracked`).
+- `/wiki-ingest` and `/wiki-lint`: hint to use `search_code` and `check_symbol_drift` when the `codebase-wiki` MCP server is connected. Format stays `0.12.0`.
+
 ## 0.16.0
 
 - Higher default budgets in a new `SCHEMA.md`: single page 30 KB (was 20 KB), core read at a
